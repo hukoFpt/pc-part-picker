@@ -1,0 +1,1226 @@
+/* CSS Variables for design system */
+:root {
+  --font-main: 'Inter', sans-serif;
+  --font-vietnam: 'Be Vietnam Pro', sans-serif;
+
+  /* Sidebar/Dashboard Theme (Dark Premium) */
+  --bg-app: #090d16;
+  --bg-sidebar: #0f172a;
+  --bg-card: #1e293b;
+  --bg-input: #334155;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-success: #10b981;
+  --border-color: #334155;
+
+  /* Invoice Target Colors (Matches user image) */
+  --inv-bg: #ffffff;
+  --inv-border: #4b5563;
+  --inv-header-bg: #d1dfc0;
+  /* Soft yellowish-green header */
+  --inv-row-bg: #faf8ea;
+  /* Warm light cream row background */
+  --inv-total-bg: #caa88b;
+  /* Soft brown/beige total row */
+  --inv-category-color: #c30010;
+  /* Darker bold red for category */
+  --inv-name-color: #0f3a60;
+  /* Dark blue product name */
+  --inv-price-color: #d85800;
+  /* Darker orange-brown price */
+  --inv-border-table: #555555;
+
+  --shadow-premium: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  --shadow-invoice: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.font-vietnam {
+  font-family: var(--font-vietnam);
+}
+
+/* App Layout */
+.app-container {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* LEFT SIDEBAR: Control Panel */
+.control-panel {
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+/* Webkit Scrollbar styling for sidebar */
+.control-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.control-panel::-webkit-scrollbar-track {
+  background: var(--bg-sidebar);
+}
+
+.control-panel::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+
+.panel-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0) 100%);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.app-icon {
+  color: var(--color-primary);
+  width: 28px;
+  height: 28px;
+}
+
+.logo-area h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(to right, #60a5fa, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Control Sections */
+.control-section {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-main);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title i, .section-title svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary);
+}
+
+/* Presets & Buttons */
+.presets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.presets-grid button:last-child {
+  grid-column: span 2;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-sm {
+  padding: 8px 12px;
+  font-size: 0.8rem;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-input);
+  border-color: #475569;
+}
+
+.btn-danger {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+  background-color: var(--color-danger);
+  color: #fff;
+  border-color: var(--color-danger);
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.mt-2 {
+  margin-top: 8px;
+}
+
+.mt-3 {
+  margin-top: 12px;
+}
+
+/* Search Box */
+.search-box {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 12px 10px 38px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-box input:focus {
+  border-color: var(--color-primary);
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+/* Search Row (Input next to Dropdown) */
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.search-row .search-box {
+  margin-bottom: 0;
+  flex: 3;
+}
+
+.category-select-wrapper {
+  flex: 2;
+  position: relative;
+}
+
+.category-select-wrapper select {
+  width: 100%;
+  height: 100%;
+  padding: 10px 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-main);
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%2394a3b8' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 20px;
+  padding-right: 28px;
+  transition: border-color 0.2s;
+}
+
+.category-select-wrapper select:focus {
+  border-color: var(--color-primary);
+}
+
+/* Parts List */
+.parts-list-container {
+  max-height: 380px; /* Increased height to display more parts */
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: rgba(15, 23, 42, 0.4);
+}
+
+.parts-list-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.parts-list-container::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+
+.parts-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.part-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.2s;
+}
+
+.part-card:last-child {
+  border-bottom: none;
+}
+
+.part-card:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.part-info {
+  flex: 1;
+  min-width: 0;
+  padding-right: 8px;
+}
+
+.part-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+
+.part-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+}
+
+.part-price-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #60a5fa;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.btn-add-part {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: var(--color-primary);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-add-part:hover {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+/* Custom Item Form */
+.custom-item-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row {
+  display: flex;
+  gap: 8px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flex-2 {
+  flex: 2;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-half {
+  flex: 0.5;
+}
+
+.form-group label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.form-group input {
+  padding: 8px 10px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-main);
+  font-size: 0.8rem;
+  outline: none;
+  width: 100%;
+}
+
+.form-group input:focus {
+  border-color: var(--color-primary);
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.checkbox-group input {
+  width: auto;
+  cursor: pointer;
+}
+
+.panel-footer-info {
+  margin-top: auto;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(15, 23, 42, 0.2);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.inline-icon {
+  width: 12px;
+  height: 12px;
+  vertical-align: middle;
+  color: var(--color-primary);
+  margin-right: 2px;
+}
+
+/* RIGHT PANE: Preview Workspace */
+.preview-workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  background-color: var(--bg-app);
+}
+
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background-color: rgba(15, 23, 42, 0.6);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-success);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.btn-export {
+  background-color: var(--color-success);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  font-family: var(--font-vietnam);
+  padding: 10px 20px;
+}
+
+.btn-export:hover {
+  background-color: #059669;
+  transform: translateY(-1px);
+}
+
+/* Invoice Sheet Container & Scaler */
+.invoice-container-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+/* TARGET CONTAINER FOR EXPORT */
+.invoice-sheet {
+  width: 850px;
+  background-color: var(--inv-bg);
+  color: #111827;
+  padding: 0;
+  font-family: var(--font-vietnam);
+  box-shadow: var(--shadow-invoice);
+  border-radius: 0px;
+  /* Traditional print look has sharp corners */
+  position: relative;
+  overflow: visible;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Invoice Header Grid Layout (Matches new layout reference) */
+.invoice-header-grid {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+.header-cell {
+  border: 0.5px solid var(--inv-border-table);
+  border-bottom: none;
+  padding: 6px 8px;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.cell-logo {
+  width: 120px;
+  text-align: center;
+  border-right: none;
+}
+
+.logo-hexagon-wrapper {
+  width: 95px;
+  height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-hexagon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cell-info {
+  text-align: center;
+  border-left: none;
+}
+
+.store-name-grid {
+  font-family: var(--font-vietnam);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--inv-category-color);
+  /* Red bold store name */
+  margin-bottom: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.store-info-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.store-info-lines p {
+  font-family: var(--font-vietnam);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0f2d59;
+  /* Bold blue-steel info text */
+  margin: 0;
+  line-height: 1.25;
+}
+
+.cell-title {
+  width: 260px;
+  text-align: center;
+}
+
+.invoice-title-grid {
+  font-family: var(--font-vietnam);
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--inv-category-color);
+  /* Bold red invoice title */
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.invoice-date-grid {
+  font-family: var(--font-vietnam);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f2d59;
+  /* Bold blue-steel date */
+}
+
+/* Invoice Table styling */
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+
+.invoice-table th,
+.invoice-table td {
+  border: 0.5px solid var(--inv-border-table);
+  padding: 4px 5px;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.invoice-table td {
+  background-color: var(--inv-row-bg);
+}
+
+/* Table Header */
+.invoice-table th {
+  background-color: var(--inv-header-bg);
+  color: #000000;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+/* Table Body Cell Overrides to match reference image colors */
+.invoice-table td.cell-category {
+  color: var(--inv-category-color);
+  font-weight: 700;
+  text-align: center;
+}
+
+.invoice-table td.cell-name {
+  color: var(--inv-name-color);
+  font-weight: 700;
+  text-align: center;
+}
+
+.invoice-table td.cell-warranty {
+  color: #374151;
+  font-weight: 500;
+  text-align: center;
+}
+
+.invoice-table td.cell-qty {
+  color: #000;
+  font-weight: 700;
+  text-align: center;
+}
+
+.invoice-table td.cell-price,
+.invoice-table td.cell-total {
+  color: var(--inv-price-color);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Total row */
+.total-row td {
+  background-color: var(--inv-total-bg) !important;
+  border-top: 1px solid var(--inv-border-table);
+  font-size: 1.05rem;
+}
+
+.total-label {
+  color: var(--inv-category-color);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.total-qty {
+  color: #000;
+  font-weight: 800;
+  text-align: center;
+}
+
+.grand-total {
+  color: var(--inv-category-color);
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Text helpers for table */
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+/* Disclaimer/Notes Footer */
+.invoice-disclaimer {
+  font-size: 0.85rem;
+  color: #ef4444;
+  font-weight: 700;
+  margin-top: 4px; /* Space from table bottom */
+  margin-bottom: 8px; /* Space to banner top */
+  padding: 0 15px; /* Side padding to keep it indented from the page edge */
+}
+
+/* Promotional Banner Block */
+.invoice-banner {
+  border: none;
+  border-radius: 0px;
+  margin-top: 6px;
+  padding: 0;
+  height: auto;
+  display: flex;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.banner-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Row Action Overlay (Remove Row buttons only visible inside preview hover) */
+.table-row-wrapper {
+  position: relative;
+}
+
+.invoice-table tbody tr {
+  position: relative;
+}
+
+.row-action-btn {
+  position: absolute;
+  left: -32px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--color-danger);
+  color: white;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+  z-index: 100;
+}
+
+.row-action-btn i, .row-action-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.invoice-table tbody tr:hover .row-action-btn {
+  opacity: 1;
+}
+
+.row-action-btn:hover {
+  transform: translateY(-50%) scale(1.1);
+  background-color: var(--color-danger-hover);
+}
+
+/* Table empty placeholder */
+.table-empty-message {
+  text-align: center;
+  padding: 30px !important;
+  color: #6b7280;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Responsive adjustment for small screens (Scales invoice dynamically) */
+@media (max-width: 1350px) {
+  .invoice-container-wrapper {
+    padding: 20px;
+  }
+
+  .invoice-sheet {
+    transform: scale(0.85);
+    transform-origin: top center;
+  }
+}
+
+@media (max-width: 1200px) {
+  .invoice-sheet {
+    transform: scale(0.72);
+  }
+}
+
+@media (max-width: 1024px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .control-panel {
+    height: auto;
+    max-height: none;
+  }
+
+  .preview-workspace {
+    height: auto;
+    padding-bottom: 50px;
+  }
+
+  .invoice-sheet {
+    transform: none;
+    width: 100%;
+    max-width: 850px;
+  }
+}
+
+/* Modal Overlay for Catalog Editing */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Modal Content Box */
+.modal-content {
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  width: 480px;
+  max-width: 90%;
+  padding: 24px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+  color: var(--text-main);
+  font-family: var(--font-main);
+}
+
+.modal-overlay.active .modal-content {
+  transform: scale(1);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-main);
+}
+
+.modal-header h2 i, .modal-header h2 svg {
+  color: var(--color-primary);
+  width: 18px;
+  height: 18px;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: var(--text-main);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.part-card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.part-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-catalog-action {
+  background-color: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-catalog-action i, .btn-catalog-action svg {
+  width: 11px;
+  height: 11px;
+}
+
+.btn-catalog-action.btn-edit:hover {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: var(--color-primary);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.btn-catalog-action.btn-delete:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--color-danger);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.btn-catalog-action.btn-add {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--color-success);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.btn-catalog-action.btn-add:hover {
+  background-color: var(--color-success);
+  color: #fff;
+  border-color: var(--color-success);
+}
+
+/* Presets List and Items styling */
+.presets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 250px;
+  overflow-y: auto;
+  margin-top: 8px;
+  margin-bottom: 12px;
+  padding-right: 4px;
+}
+
+/* Webkit Scrollbar styling for presets list */
+.presets-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.presets-list::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+
+.preset-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.preset-item:hover {
+  border-color: var(--color-primary);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.preset-drag-handle {
+  color: var(--text-muted);
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 8px;
+  transition: color 0.2s;
+}
+
+.preset-drag-handle:hover {
+  color: var(--text-main);
+}
+
+.preset-drag-handle:active {
+  cursor: grabbing;
+}
+
+.preset-info {
+  flex: 1;
+  cursor: pointer;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.preset-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preset-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.preset-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-preset-action {
+  background-color: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-preset-action svg,
+.btn-preset-action i {
+  width: 13px;
+  height: 13px;
+}
+
+.btn-preset-action:hover {
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+.btn-preset-action.btn-view:hover {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: var(--color-primary);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.btn-preset-action.btn-edit:hover {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: var(--color-success);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.btn-preset-action.btn-delete:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--color-danger);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* Dragging styles */
+.preset-item.dragging {
+  opacity: 0.4;
+  border: 1px dashed var(--color-primary);
+  transform: scale(0.98);
+}
+
+/* Excel Import styling */
+.import-excel-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.import-excel-container label {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  transition: all 0.2s ease;
+}
+
+.import-excel-container label:hover {
+  background-color: rgba(16, 185, 129, 0.08) !important;
+  color: #fff !important;
+  border-color: var(--color-success) !important;
+}
+
+/* Transparent input overrides for React inline-editable cells */
+.invoice-sheet input.editable-input,
+.invoice-sheet textarea.editable-textarea {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  width: 100%;
+  text-align: inherit;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  border-radius: 0 !important;
+}
+
+.invoice-sheet input.editable-input:hover,
+.invoice-sheet textarea.editable-textarea:hover {
+  background-color: rgba(59, 130, 246, 0.08);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
+}
+
+.invoice-sheet input.editable-input:focus,
+.invoice-sheet textarea.editable-textarea:focus {
+  background-color: rgba(59, 130, 246, 0.15);
+  box-shadow: 0 0 0 2px var(--color-primary);
+  color: #000;
+}
